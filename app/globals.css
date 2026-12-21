@@ -122,6 +122,36 @@
   }
 }
 
+/*
+ * Article typography. The `prose` class is used on every article and legal page,
+ * but @tailwindcss/typography is not installed, so it had no effect and paragraphs
+ * ran together. Kept in the components layer so explicit utilities (mt-*, mb-*)
+ * on individual elements still win.
+ */
+@layer components {
+  .prose {
+    line-height: 1.75;
+  }
+  .prose :where(p, ul, ol, figure, blockquote, table) {
+    margin-top: 1.25em;
+    margin-bottom: 1.25em;
+  }
+  .prose :where(li > ul, li > ol) {
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+  }
+  .prose :where(li > p) {
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+  }
+  .prose > :first-child {
+    margin-top: 0;
+  }
+  .prose > :last-child {
+    margin-bottom: 0;
+  }
+}
+
 /* Blade Runner inspired neon effects */
 .neon-glow {
   text-shadow: 0 0 5px #06b6d4, 0 0 10px #06b6d4, 0 0 15px #06b6d4, 0 0 20px #06b6d4;
