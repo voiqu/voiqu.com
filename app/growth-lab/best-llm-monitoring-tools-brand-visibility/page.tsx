@@ -8,10 +8,10 @@ import RelatedArticles from "@/app/components/RelatedArticles"
 const IMG = "/posts/llm-monitoring-tools-2027"
 
 const h2Class =
-  "text-3xl font-bold mb-6 mt-12 bg-gradient-to-r from-cyan-400 to-red-500 bg-clip-text text-transparent"
+  "scroll-mt-24 text-3xl font-bold mb-6 mt-12 bg-gradient-to-r from-cyan-400 to-red-500 bg-clip-text text-transparent"
 const h3Class =
-  "text-2xl font-bold mb-4 mt-10 bg-gradient-to-r from-cyan-400 to-red-500 bg-clip-text text-transparent"
-const h4Class = "text-xl font-bold mb-3 mt-8 text-white"
+  "scroll-mt-24 text-2xl font-bold mb-4 mt-10 bg-gradient-to-r from-cyan-400 to-red-500 bg-clip-text text-transparent"
+const h4Class = "scroll-mt-24 text-xl font-bold mb-3 mt-8 text-white"
 const cell = "border border-gray-700 p-3 align-top"
 
 function Figure({ src, alt, width, height }: { src: string; alt: string; width: number; height: number }) {
@@ -90,6 +90,36 @@ const ownDomainCitations: [string, string, string][] = [
   ["Otterly.AI", "Citations of the brand's site", "0, while toyota.com appeared in 14% of answers"],
   ["Scrunch AI", "Cited links by owner", "0 of 64 (63 third-party, 1 competitor)"],
   ["Profound", "Answers that cite honda.com", "0%"],
+]
+
+type TocItem = { id: string; label: string; children?: { id: string; label: string }[] }
+
+const toc: TocItem[] = [
+  { id: "tldr", label: "TL;DR: The 2027 LLM Visibility Tools Comparison Matrix" },
+  { id: "how-i-tested", label: "How I Tested" },
+  {
+    id: "lessons",
+    label: "4 Lessons From Looking at Honda Through Ten Tools",
+    children: [
+      { id: "branded-prompt-trap", label: "The Branded Prompt Trap" },
+      { id: "ui-scraping-vs-api", label: "UI Scraping vs. API Polling" },
+      { id: "independent-sources", label: "Why AI Cites Independent Sources" },
+      { id: "consideration-set", label: "Track Your Consideration Set" },
+    ],
+  },
+  {
+    id: "tools",
+    label: "The 10 Best LLM Monitoring Tools for 2027, by Use Case",
+    children: [
+      { id: "enterprise", label: "Enterprise: Genezio, Profound, Scrunch AI" },
+      { id: "marketing", label: "Marketing teams and agencies: Chatbeat, Otterly.AI, Peec AI, Writesonic" },
+      { id: "seo-market-intelligence", label: "SEO and market intelligence: LLMrefs, Semrush One, SimilarWeb" },
+    ],
+  },
+  { id: "how-to-choose", label: "How to Choose the Right LLM Brand Monitoring Tool" },
+  { id: "pricing", label: "Why I Left Pricing Out" },
+  { id: "turning-monitoring-into-visibility", label: "Turning Monitoring Into Actual Visibility" },
+  { id: "faq", label: "Frequently Asked Questions" },
 ]
 
 const faqs: { q: string; a: string }[] = [
@@ -267,8 +297,33 @@ export default function BestLLMMonitoringToolsPage() {
             four traps you need to understand before buying a subscription.
           </p>
 
+          {/* --- Table of Contents --- */}
+          <nav aria-label="Table of contents" className="my-10 rounded-xl border border-gray-700 bg-[#141414] p-6">
+            <p className="text-lg font-bold text-white mt-0 mb-3">Table of Contents</p>
+            <ol className="list-decimal ml-5 space-y-2 my-0 text-gray-300">
+              {toc.map((item) => (
+                <li key={item.id}>
+                  <a href={`#${item.id}`} className="text-cyan-400 hover:underline">
+                    {item.label}
+                  </a>
+                  {item.children && (
+                    <ul className="list-disc ml-5 mt-2 mb-0 space-y-1 text-sm">
+                      {item.children.map((c) => (
+                        <li key={c.id}>
+                          <a href={`#${c.id}`} className="text-gray-300 hover:text-cyan-400 hover:underline">
+                            {c.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </nav>
+
           {/* --- TL;DR --- */}
-          <h2 className={h2Class}>TL;DR: The 2027 LLM Visibility Tools Comparison Matrix</h2>
+          <h2 id="tldr" className={h2Class}>TL;DR: The 2027 LLM Visibility Tools Comparison Matrix</h2>
 
           <div className="my-8 overflow-x-auto">
             <table className="w-full border-collapse border border-gray-700 text-left not-prose text-sm sm:text-base">
@@ -290,7 +345,7 @@ export default function BestLLMMonitoringToolsPage() {
           </div>
 
           {/* --- How I Tested --- */}
-          <h2 className={h2Class}>How I Tested</h2>
+          <h2 id="how-i-tested" className={h2Class}>How I Tested</h2>
 
           <p>
             All tests look at Honda, mostly in the US market. I did not force the same prompts into every tool. I went
@@ -302,14 +357,14 @@ export default function BestLLMMonitoringToolsPage() {
           </p>
 
           {/* --- 4 Lessons --- */}
-          <h2 className={h2Class}>4 Lessons From Looking at Honda Through Ten Tools</h2>
+          <h2 id="lessons" className={h2Class}>4 Lessons From Looking at Honda Through Ten Tools</h2>
 
           <p>
             Before picking a tool, you need to understand why the same brand (Honda) scored 91% in one platform and under
             50% in another.
           </p>
 
-          <h3 className={h3Class}>1. The "Branded Prompt Trap" (Why Default Suggestions Can Mislead You)</h3>
+          <h3 id="branded-prompt-trap" className={h3Class}>1. The "Branded Prompt Trap" (Why Default Suggestions Can Mislead You)</h3>
 
           <p>
             If you blindly accept the default prompts or topics suggested during onboarding without checking what type of
@@ -372,7 +427,7 @@ export default function BestLLMMonitoringToolsPage() {
             </p>
           </div>
 
-          <h3 className={h3Class}>2. UI Scraping vs. API Polling</h3>
+          <h3 id="ui-scraping-vs-api" className={h3Class}>2. UI Scraping vs. API Polling</h3>
 
           <p>
             How a tool collects AI answers matters. API responses can differ from what a real user sees in the browser,
@@ -387,7 +442,7 @@ export default function BestLLMMonitoringToolsPage() {
             one engine to the next.
           </p>
 
-          <h3 className={h3Class}>3. For Well-Known Brands, AI Has Plenty of Independent Content to Cite</h3>
+          <h3 id="independent-sources" className={h3Class}>3. For Well-Known Brands, AI Has Plenty of Independent Content to Cite</h3>
 
           <p>
             Honda is one of the most reviewed car brands in the world. There are years of road tests, reliability
@@ -444,7 +499,7 @@ export default function BestLLMMonitoringToolsPage() {
             click ever happens, and they feed the sources AI models already use.
           </p>
 
-          <h3 className={h3Class}>4. Track Your Consideration Set, Not One Magic Prompt</h3>
+          <h3 id="consideration-set" className={h3Class}>4. Track Your Consideration Set, Not One Magic Prompt</h3>
 
           <p>
             AI search does not behave like classic keyword rank tracking. Because LLMs are probabilistic, running the
@@ -458,7 +513,7 @@ export default function BestLLMMonitoringToolsPage() {
           </p>
 
           {/* --- The 10 Tools --- */}
-          <h2 className={h2Class}>The 10 Best LLM Monitoring Tools for 2027, by Use Case</h2>
+          <h2 id="tools" className={h2Class}>The 10 Best LLM Monitoring Tools for 2027, by Use Case</h2>
 
           <p>
             The groups follow the kind of team each tool fits best. Inside each group the order is alphabetical, not a
@@ -466,10 +521,10 @@ export default function BestLLMMonitoringToolsPage() {
           </p>
 
           {/* ===== Enterprise ===== */}
-          <h3 className={h3Class}>For Enterprise Teams</h3>
+          <h3 id="enterprise" className={h3Class}>For Enterprise Teams</h3>
 
           {/* Genezio */}
-          <h4 className={h4Class}>Genezio</h4>
+          <h4 id="genezio" className={h4Class}>Genezio</h4>
           <p className="text-sm text-gray-400 border-l-4 border-cyan-400 pl-4">
             <strong>Disclosure:</strong>{" "}
             <em>
@@ -532,7 +587,7 @@ export default function BestLLMMonitoringToolsPage() {
           />
 
           {/* Profound */}
-          <h4 className={h4Class}>Profound</h4>
+          <h4 id="profound" className={h4Class}>Profound</h4>
           <ToolMeta bestFor="Large enterprises with dedicated PR and AEO budgets that want white-glove onboarding and automated content brief generation." />
 
           <p>
@@ -577,7 +632,7 @@ export default function BestLLMMonitoringToolsPage() {
           />
 
           {/* Scrunch AI */}
-          <h4 className={h4Class}>Scrunch AI</h4>
+          <h4 id="scrunch-ai" className={h4Class}>Scrunch AI</h4>
           <ToolMeta bestFor="Enterprise brands focused on entity management, third-party citation influence, and agentic traffic analytics." />
 
           <p>
@@ -632,10 +687,10 @@ export default function BestLLMMonitoringToolsPage() {
           />
 
           {/* ===== Marketing ===== */}
-          <h3 className={h3Class}>For Marketing Teams and Agencies</h3>
+          <h3 id="marketing" className={h3Class}>For Marketing Teams and Agencies</h3>
 
           {/* Chatbeat */}
-          <h4 className={h4Class}>Chatbeat (by Brand24)</h4>
+          <h4 id="chatbeat" className={h4Class}>Chatbeat (by Brand24)</h4>
           <ToolMeta bestFor="Teams that want a forensic technical GEO audit paired with clean, non-branded multi-engine tracking." />
 
           <p>
@@ -690,7 +745,7 @@ export default function BestLLMMonitoringToolsPage() {
           />
 
           {/* Otterly.AI */}
-          <h4 className={h4Class}>Otterly.AI</h4>
+          <h4 id="otterly-ai" className={h4Class}>Otterly.AI</h4>
           <ToolMeta bestFor="Technical SEOs and brand managers who need accessible UI-based tracking, brand attribute profiling, and actionable crawlability diagnostics." />
 
           <p>
@@ -737,7 +792,7 @@ export default function BestLLMMonitoringToolsPage() {
           />
 
           {/* Peec AI */}
-          <h4 className={h4Class}>Peec AI</h4>
+          <h4 id="peec-ai" className={h4Class}>Peec AI</h4>
           <ToolMeta bestFor="Agile marketing teams and agencies wanting the cleanest UI, explicit non-branded filtering, and forward-looking technical audits." />
 
           <p>
@@ -787,7 +842,7 @@ export default function BestLLMMonitoringToolsPage() {
           />
 
           {/* Writesonic */}
-          <h4 className={h4Class}>Writesonic (AI Search Tracking)</h4>
+          <h4 id="writesonic" className={h4Class}>Writesonic (AI Search Tracking)</h4>
           <ToolMeta bestFor="Content marketing teams who want to close visibility gaps immediately inside an AI-assisted writing workflow." />
 
           <p>
@@ -837,10 +892,10 @@ export default function BestLLMMonitoringToolsPage() {
           />
 
           {/* ===== SEO & MI ===== */}
-          <h3 className={h3Class}>For SEO and Market Intelligence Teams</h3>
+          <h3 id="seo-market-intelligence" className={h3Class}>For SEO and Market Intelligence Teams</h3>
 
           {/* LLMrefs */}
-          <h4 className={h4Class}>LLMrefs</h4>
+          <h4 id="llmrefs" className={h4Class}>LLMrefs</h4>
           <ToolMeta bestFor="SEO specialists looking for keyword-driven Share of Voice across 7 AI engines plus handy standalone GEO utilities." />
 
           <p>
@@ -894,7 +949,7 @@ export default function BestLLMMonitoringToolsPage() {
           />
 
           {/* Semrush */}
-          <h4 className={h4Class}>Semrush One (AI Visibility)</h4>
+          <h4 id="semrush" className={h4Class}>Semrush One (AI Visibility)</h4>
           <ToolMeta bestFor="Existing SEO teams who want to unify traditional organic search metrics with AI visibility and Google AI Mode tracking." />
 
           <p>
@@ -942,7 +997,7 @@ export default function BestLLMMonitoringToolsPage() {
           />
 
           {/* SimilarWeb */}
-          <h4 className={h4Class}>SimilarWeb (AI Brand Visibility)</h4>
+          <h4 id="similarweb" className={h4Class}>SimilarWeb (AI Brand Visibility)</h4>
           <ToolMeta bestFor="Enterprise market intelligence teams already using SimilarWeb for traffic benchmarking who want to layer in AI visibility and referral data." />
 
           <p>
@@ -994,7 +1049,7 @@ export default function BestLLMMonitoringToolsPage() {
           </p>
 
           {/* --- How to Choose --- */}
-          <h2 className={h2Class}>How to Choose the Right LLM Brand Monitoring Tool for 2027</h2>
+          <h2 id="how-to-choose" className={h2Class}>How to Choose the Right LLM Brand Monitoring Tool for 2027</h2>
 
           <ul className="list-disc list-inside ml-4 space-y-2">
             <li>
@@ -1018,7 +1073,7 @@ export default function BestLLMMonitoringToolsPage() {
           </ul>
 
           {/* --- Pricing --- */}
-          <h2 className={h2Class}>Why I Left Pricing Out: Budgeting for a GEO Solution, Not Just a Tool</h2>
+          <h2 id="pricing" className={h2Class}>Why I Left Pricing Out: Budgeting for a GEO Solution, Not Just a Tool</h2>
 
           <p>
             You will notice there are no price tags in this guide. That is intentional, and it applies to Genezio too,
@@ -1051,7 +1106,7 @@ export default function BestLLMMonitoringToolsPage() {
           </ul>
 
           {/* --- Turning Monitoring Into Visibility --- */}
-          <h2 className={h2Class}>Turning Monitoring Into Actual Visibility (And Measuring Real Lift)</h2>
+          <h2 id="turning-monitoring-into-visibility" className={h2Class}>Turning Monitoring Into Actual Visibility (And Measuring Real Lift)</h2>
 
           <p>
             Dashboards don't move the needle on their own. Once you have clean, segmented visibility data across branded,
@@ -1085,7 +1140,7 @@ export default function BestLLMMonitoringToolsPage() {
           </ul>
 
           {/* --- FAQ --- */}
-          <h2 className={h2Class}>Frequently Asked Questions (FAQ)</h2>
+          <h2 id="faq" className={h2Class}>Frequently Asked Questions (FAQ)</h2>
 
           {faqs.map((f) => (
             <div key={f.q}>
