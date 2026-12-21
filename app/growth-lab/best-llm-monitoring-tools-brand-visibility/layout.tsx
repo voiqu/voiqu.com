@@ -3,11 +3,11 @@ import type { Metadata } from "next"
 export const metadata: Metadata = {
   title: "The 10 Best LLM Monitoring Tools for Brand Visibility in 2027",
   description:
-    "Compare the 10 best LLM monitoring tools for 2027. I tested Honda.com in Genezio, Profound, Scrunch AI, Chatbeat, Otterly.AI, Peec AI, Writesonic, LLMrefs, Semrush, and SimilarWeb.",
+    "The 10 best LLM visibility tools for 2027. I tested LLM brand monitoring for Honda.com in Genezio, Profound, Peec AI, Semrush, and 6 more.",
   openGraph: {
     title: "The 10 Best LLM Monitoring Tools for Brand Visibility in 2027",
     description:
-      "Compare the 10 best LLM monitoring tools for 2027. I tested Honda.com in Genezio, Profound, Scrunch AI, Chatbeat, Otterly.AI, Peec AI, Writesonic, LLMrefs, Semrush, and SimilarWeb.",
+      "The 10 best LLM visibility tools for 2027. I tested LLM brand monitoring for Honda.com in Genezio, Profound, Peec AI, Semrush, and 6 more.",
     url: "https://voiqu.com/growth-lab/best-llm-monitoring-tools-brand-visibility",
     type: "article",
     images: [
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "The 10 Best LLM Monitoring Tools for Brand Visibility in 2027",
     description:
-      "Compare the 10 best LLM monitoring tools for 2027. I tested Honda.com in Genezio, Profound, Scrunch AI, Chatbeat, Otterly.AI, Peec AI, Writesonic, LLMrefs, Semrush, and SimilarWeb.",
+      "The 10 best LLM visibility tools for 2027. I tested LLM brand monitoring for Honda.com in Genezio, Profound, Peec AI, Semrush, and 6 more.",
     images: ["/posts/thumbnail-10-ai-visibility-tools.webp"],
   },
 }
